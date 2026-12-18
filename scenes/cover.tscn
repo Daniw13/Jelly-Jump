@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://ckdcyu317bb80"]
+
+[ext_resource type="Texture2D" uid="uid://d3a7prgf66tha" path="res://generic-png/background.png" id="1_j4as2"]
+[ext_resource type="Script" uid="uid://ch1s53frhg1g5" path="res://scenes/cover.gd" id="1_mf44i"]
+[ext_resource type="Texture2D" uid="uid://o2erh7r7cf4l" path="res://generic-png/environment/small_thorns.png" id="3_u4pqp"]
+[ext_resource type="Texture2D" uid="uid://dv81rgp73sv1d" path="res://generic-png/characters/jellyfish.png" id="4_ubrna"]
+[ext_resource type="Texture2D" uid="uid://boykmnpsh0wla" path="res://generic-png/platforms/platofrm_grass.png" id="5_ns1i1"]
+[ext_resource type="Texture2D" uid="uid://bi3dn8k336lob" path="res://generic-png/platforms/alga.png" id="6_ubrna"]
+[ext_resource type="Texture2D" uid="uid://je61hhul13uv" path="res://generic-png/platforms/platform_sponge.png" id="7_ns1i1"]
+[ext_resource type="AudioStream" uid="uid://diwdhmwr8yejq" path="res://sounds/inicio.mp3" id="8_i8hg3"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mf44i"]
+bg_color = Color(1, 0.43529412, 0.70980394, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l0w5m"]
+bg_color = Color(0.8784314, 0.3137255, 0.6039216, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f5gwg"]
+bg_color = Color(1, 0.56078434, 0.78039217, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="cover" type="Control" unique_id=2082286741]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_mf44i")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1380264454]
+position = Vector2(269.5, 482.50006)
+scale = Vector2(0.5619748, 0.5678066)
+texture = ExtResource("1_j4as2")
+
+[node name="Button" type="Button" parent="." unique_id=1861910258]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -102.0
+offset_top = -305.0
+offset_right = 110.0
+offset_bottom = -223.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 45
+theme_override_styles/normal = SubResource("StyleBoxFlat_mf44i")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_l0w5m")
+theme_override_styles/hover = SubResource("StyleBoxFlat_f5gwg")
+text = "Jugar"
+autowrap_mode = 1
+
+[node name="Label" type="Label" parent="." unique_id=1252372092]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -117.0
+offset_top = 217.0
+offset_right = 120.0
+offset_bottom = 286.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 50
+text = "Jelly Jump"
+
+[node name="sprites" type="Node2D" parent="." unique_id=769724456]
+
+[node name="PlatformSponge" type="Sprite2D" parent="sprites" unique_id=1555774856]
+position = Vector2(439.99997, 141)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("7_ns1i1")
+
+[node name="Alga" type="Sprite2D" parent="sprites" unique_id=684587542]
+position = Vector2(96.000015, 406.00003)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("6_ubrna")
+
+[node name="PlatofrmGrass" type="Sprite2D" parent="sprites" unique_id=812432003]
+position = Vector2(265, 915)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("5_ns1i1")
+
+[node name="Jellyfish" type="Sprite2D" parent="sprites" unique_id=2115416398]
+position = Vector2(209, 503)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_ubrna")
+
+[node name="SmallThorns" type="Sprite2D" parent="sprites" unique_id=520298846]
+position = Vector2(456, 581)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("3_u4pqp")
+
+[node name="inicio" type="AudioStreamPlayer" parent="." unique_id=2034676673]
+stream = ExtResource("8_i8hg3")
+autoplay = true
+parameters/looping = true
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

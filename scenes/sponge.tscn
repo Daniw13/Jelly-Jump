@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bm7c8oyfh0opi"]
+
+[ext_resource type="PackedScene" uid="uid://vapgt15f51f8" path="res://scenes/floor.tscn" id="1_qqnsk"]
+[ext_resource type="Texture2D" uid="uid://je61hhul13uv" path="res://generic-png/platforms/platform_sponge.png" id="2_ymurr"]
+
+[node name="sponge" unique_id=1372526377 instance=ExtResource("1_qqnsk")]
+fuerza_rebote = -1200.0
+
+[node name="Sprite2D" parent="." index="0" unique_id=231773251]
+position = Vector2(-2.8014183e-06, 0.7142868)
+scale = Vector2(0.6268222, 0.7)
+texture = ExtResource("2_ymurr")
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=2070119940]
+position = Vector2(-3.4059792e-06, -11.428568)
+scale = Vector2(0.69999963, 0.69999963)
+
+[node name="VisibleOnScreenNotifier2D" parent="." index="2" unique_id=739985335]
+position = Vector2(0, -32.857143)

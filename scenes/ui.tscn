@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://bjdt66apuogpt"]
+
+[ext_resource type="Script" uid="uid://bhhjep6df6rm7" path="res://scenes/ui.gd" id="1_nt7q6"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nt7q6"]
+bg_color = Color(1, 0.43529412, 0.70980394, 1)
+border_blend = true
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x4jx1"]
+bg_color = Color(0.8784314, 0.3137255, 0.6039216, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yev5y"]
+bg_color = Color(1, 0.56078434, 0.78039217, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="UI" type="CanvasLayer" unique_id=1752161189]
+process_mode = 3
+script = ExtResource("1_nt7q6")
+
+[node name="Label" type="Label" parent="." unique_id=1221890940]
+offset_right = 85.0
+offset_bottom = 25.0
+
+[node name="color_fondo" type="ColorRect" parent="." unique_id=1316882525]
+offset_right = 538.0
+offset_bottom = 959.0
+color = Color(0.22745098, 0.22745098, 0.22745098, 0.34901962)
+
+[node name="game_over" type="Label" parent="." unique_id=144187667]
+offset_left = 130.0
+offset_top = 150.0
+offset_right = 407.0
+offset_bottom = 330.0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="." unique_id=1012957284]
+offset_left = 207.0
+offset_top = 588.0
+offset_right = 320.0
+offset_bottom = 639.0
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_nt7q6")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_x4jx1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_yev5y")
+text = "Reiniciar"
+
+[node name="record" type="Label" parent="." unique_id=213509073]
+offset_left = 422.0
+offset_top = -2.0
+offset_right = 540.0
+offset_bottom = 41.0
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://vapgt15f51f8"]
+
+[ext_resource type="Script" uid="uid://duj6jdf6075q" path="res://scenes/floor.gd" id="1_kuqtn"]
+[ext_resource type="Texture2D" uid="uid://boykmnpsh0wla" path="res://generic-png/platforms/platofrm_grass.png" id="2_kuqtn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kuqtn"]
+size = Vector2(169.38794, 39.298477)
+
+[node name="floor" type="StaticBody2D" unique_id=1372526377]
+scale = Vector2(0.7, 0.7)
+script = ExtResource("1_kuqtn")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=231773251]
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("2_kuqtn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2070119940]
+position = Vector2(-7.663454e-07, -8.571426)
+scale = Vector2(0.6999996, 0.6999996)
+shape = SubResource("RectangleShape2D_kuqtn")
+one_way_collision = true
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=739985335]
+position = Vector2(0, -30)
+rect = Rect2(-62.85714, -17.142857, 128.57141, 32.85714)
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

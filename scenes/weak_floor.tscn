@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://ddyd1p08a0mm2"]
+
+[ext_resource type="PackedScene" uid="uid://vapgt15f51f8" path="res://scenes/floor.tscn" id="1_wbb2q"]
+[ext_resource type="Texture2D" uid="uid://bi3dn8k336lob" path="res://generic-png/platforms/alga.png" id="2_up26s"]
+
+[node name="weak_floor" unique_id=1372526377 instance=ExtResource("1_wbb2q")]
+tipo_plat = 1
+
+[node name="Sprite2D" parent="." index="0" unique_id=231773251]
+texture = ExtResource("2_up26s")
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=2070119940]
+position = Vector2(0, 2.1607122)
+scale = Vector2(0.6999998, 0.6999998)

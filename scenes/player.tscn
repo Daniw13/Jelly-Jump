@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://baia866klfy2"]
+
+[ext_resource type="Texture2D" uid="uid://dv81rgp73sv1d" path="res://generic-png/characters/jellyfish.png" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://bj75jjengyoon" path="res://scenes/player.gd" id="1_g2els"]
+[ext_resource type="AudioStream" uid="uid://jfmxuael6bpi" path="res://sounds/salto.mp3" id="3_qhqgy"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g2els"]
+radius = 38.0
+height = 122.0
+
+[node name="player" type="CharacterBody2D" unique_id=1613712414]
+scale = Vector2(0.7, 0.7)
+script = ExtResource("1_g2els")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=65424016]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_3vyb7")
+
+[node name="Area2D" type="CollisionShape2D" parent="." unique_id=499253234]
+position = Vector2(0, -6)
+scale = Vector2(0.5, 0.5)
+shape = SubResource("CapsuleShape2D_g2els")
+
+[node name="salto" type="AudioStreamPlayer" parent="." unique_id=691347146]
+stream = ExtResource("3_qhqgy")

@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://c6uxiaw5tld21"]
+
+[ext_resource type="PackedScene" uid="uid://vapgt15f51f8" path="res://scenes/floor.tscn" id="1_bky5k"]
+[ext_resource type="Texture2D" uid="uid://dwdqykfuy8oea" path="res://generic-png/environment/big_thorns.png" id="2_bky5k"]
+
+[node name="danger_floor" unique_id=1372526377 instance=ExtResource("1_bky5k")]
+fuerza_rebote = 0.0
+tipo_plat = 2
+
+[node name="Sprite2D" parent="." index="0" unique_id=231773251]
+position = Vector2(-0.7142917, -1.4285703)
+scale = Vector2(1.0586735, 0.5194806)
+texture = ExtResource("2_bky5k")
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=2070119940]
+position = Vector2(-0.7142944, 5.1830254)
+scale = Vector2(0.6999992, 0.6999992)
+
+[node name="VisibleOnScreenNotifier2D" parent="." index="2" unique_id=739985335]
+rect = Rect2(-52.85714, -17.142857, 105.71428, 32.85714)
